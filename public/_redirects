@@ -1,6 +1,6 @@
 # Redirect Jekyll category pages to Astro tag pages
 /category/beetle /tag/beetle 301
-/category/super-beetle /tag/super-beetle 301
+/category/super-beetle /tag/superbeetle 301
 /category/vw /tag/vw 301
 /category/decal /tag/decal 301
 /category/graphic /tag/graphic 301

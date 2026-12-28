@@ -1,39 +1,60 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import ContactUs from '~/components/widgets/Contact.astro';
-import Features2 from '~/components/widgets/Features2.astro';
+import ContactForm from '~/components/widgets/Contact.astro';
+import { getHomePermalink } from '~/utils/permalinks';
 
+const inbox = 'projectvw@christoc.com';
 const metadata = {
-  title: 'Contact',
+  title: 'Send a tip about the 1973 Super Beetle',
+  description: 'Tell Chris about a sighting, listing, or other lead on the 1973 VW Super Beetle, chassis 1332543365.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <HeroText tagline="Contact" title="Let's Connect!" />
+  <Fragment slot="announcement" />
 
-  <ContactUs
-    id="form"
-    title="Drop us a message today!"
-    subtitle="For quicker answers, explore our FAQs section. You may find the solution you're looking for right there! If not, our support team is delighted to help you."
+  <header id="form" class="mx-auto max-w-2xl scroll-mt-24 px-4 pt-8 text-center sm:px-6 md:pt-14">
+    <h1 class="text-pretty text-3xl font-bold tracking-tight sm:text-4xl">Send a tip about the Beetle</h1>
+    <p class="mt-3 text-muted">
+      I’m looking for my{' '}
+      <a class="font-medium underline underline-offset-4" href={getHomePermalink()}>
+        1973 VW Super Beetle
+      </a>
+      , chassis <strong class="whitespace-nowrap font-mono">133 2543 365</strong>. Even a partial lead can help.
+    </p>
+    <p class="mt-3 break-words text-sm text-muted">
+      You can also email{' '}
+      <a class="font-semibold text-primary underline underline-offset-4 dark:text-sky-300" href={`mailto:${inbox}`}>
+        {inbox}
+      </a>
+      .
+    </p>
+  </header>
+
+  <ContactForm
+    classes={{ container: 'py-5 md:py-7 lg:py-7' }}
     inputs={[
-      { type: 'text', name: 'name', label: 'Name' },
-      { type: 'email', name: 'email', label: 'Email' },
+      { type: 'text', name: 'name', label: 'Your name', autocomplete: 'name' },
+      { type: 'email', name: 'email', label: 'Your email', autocomplete: 'email' },
     ]}
-    textarea={{ label: 'Message' }}
-    disclaimer={{
-      label:
-        'By submitting this contact form, you acknowledge and agree to the collection of your personal information.',
-    }}
-    description="Thank you for reaching out!"
-  />
+    textarea={{ label: 'What did you see or hear?' }}
+    button="Send tip"
+    disclaimer={{ label: 'I’ll use your contact details to follow up on your message.' }}
+  >
+    <Fragment slot="message-help">
+      Include whatever you know: the approximate date, town or region, and what looked familiar. If you have a listing
+      or photo link, paste it here.
+    </Fragment>
+  </ContactForm>
 
-  <Features2
-    title="Can you help?"
-    items={[
-      { title: 'Phone', description: '+1 (650) 260-8344', icon: 'tabler:headset' },
-      { title: 'Email', description: 'projectvw@christoc.com', icon: 'tabler:mail' },
-      { title: 'Location', description: 'Wildwood, MO', icon: 'tabler:map-pin' },
-    ]}
-  />
+  <p class="mx-auto max-w-xl px-4 pb-10 text-center text-sm text-muted">
+    For other ProjectVW messages, use the same form or call
+    <a class="whitespace-nowrap underline underline-offset-4" href="tel:+16502608344">
+      +1 (650) 260-8344
+    </a>
+    .
+    <a class="underline underline-offset-4" href="/privacy">
+      Privacy policy
+    </a>
+  </p>
 </Layout>
