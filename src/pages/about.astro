@@ -1,47 +1,31 @@
 ---
 import Hero from '~/components/widgets/Hero.astro';
-import Stats from '~/components/widgets/Stats.astro';
 import Layout from '~/layouts/PageLayout.astro';
+import { getHomePermalink, getPermalink } from '~/utils/permalinks';
 
-const metadata = {
-  title: 'About us',
-};
+const metadata = { title: 'About the Super Beetle search' };
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-
   <Hero
-    tagline="About us"
+    title="About the Super Beetle search"
     image={{
       src: '~/assets/images/2024/about.jpg',
-      alt: '1973 VW SuperBeetle with Doors Open',
+      alt: 'The blue 1973 VW Super Beetle parked on grass with both doors open',
     }}
+    actions={[
+      { variant: 'primary', text: 'Send a tip', href: `${getPermalink('/contact')}#form` },
+      { text: 'See the car and its identifying details', href: getHomePermalink() },
+    ]}
   >
-    <Fragment slot="title">
-      Help me find my first car! <br />
-      <span class="text-accent dark:text-white highlight"> 1973 VW SuperBeetle Chassis Number: 133 2543 365</span>
-    </Fragment>
-
     <Fragment slot="subtitle">
-      Do you want to know about ProjectVW.com? <a
-        href="/have-you-seen-my-1973-vw-super-beetle-vIN-1332543365"
-        >You should read our story</a
-      >. If you’ve seen our 1973 Super Beetle, be sure to <a href="/contact"
-        >drop me a line</a
-      >!
+      I’m Chris, and I’m trying to find my first car, a 1973 VW Super Beetle with chassis number 133 2543 365.
+      <a
+        class="underline underline-offset-4"
+        href={getPermalink('/have-you-seen-my-1973-vw-super-beetle-vin-1332543365')}
+      >
+        Read how I came to own it and where the search began.
+      </a>
     </Fragment>
   </Hero>
-
-  <!-- Stats Widget ****************** -->
-
-  <Stats
-    title="Statistics"
-    stats={[
-      { title: 'Cars', amount: '1' },
-      { title: 'Miles', amount: 'TBD' },
-      { title: 'Leads', amount: '0' },
-      { title: 'Finds', amount: '0' },
-    ]}
-  />
 </Layout>

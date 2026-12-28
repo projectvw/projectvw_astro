@@ -59,3 +59,5 @@ This Super Beetle drives wonderfully—free of the dreaded "Super Beetle shimmie
 - **Mileage on new engine/transmission:** ~3,000 miles
 - **Usage:** Daily driver during school and briefly in winter
 - **Reason for sale:** Lack of time, insurance cost for two cars, and limited garage/driveway space
+
+I'm trying to find this Beetle today. [See the current search details](/) or [send me a tip](/contact#form).

@@ -11,7 +11,7 @@ metadata:
   title:
     default: ProjectVW
     template: '%s — ProjectVW'
-  description: "Help me find my first car! A 1973 VW SuperBeetle, last known to be near Fort Drum New York."
+  description: "Help me find my first car, a 1973 VW Super Beetle. The last reported lead was near Fort Drum, New York, more than 15 years ago."
   robots:
     index: true
     follow: true

@@ -1,158 +1,139 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Note from '~/components/widgets/Note.astro';
-import Features from '~/components/widgets/Features.astro';
+import Image from '~/components/common/Image.astro';
+import Button from '~/components/ui/Button.astro';
 import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
+
+const leadPhoto = '~/assets/images/2024/1973VWSuperBeetle-1.jpg';
+const tipUrl = `${getPermalink('/contact')}#form`;
 
 const metadata = {
-  title: 'ProjectVW, Help me find my first car!',
-  ignoreTitleTemplate: true,
+  title: 'Find My 1973 VW Super Beetle (1332543365)',
+  description:
+    'Help locate my first car, a 1973 Volkswagen Super Beetle, chassis 1332543365. See period photos and send a tip. $250 for a tip that verifies where it is now.',
+  openGraph: { images: [{ url: leadPhoto }] },
 };
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
+  <Fragment slot="announcement" />
 
-  <Hero
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Help Me!',
-        href: 'https://www.projectvw.com/contact',
-        target: '_blank',
-        icon: 'tabler:download',
-      },
-      { text: 'Learn more', href: '/about' },
-    ]}
-    image={{ src: '~/assets/images/hero-image.png', alt: 'ProjectVW Hero Image', aspectRatio: '2:1.999' }}
+  <section class="bg-slate-950 text-white">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 pt-6 pb-7 sm:px-6 md:grid-cols-2 md:items-center md:gap-10 md:py-14 lg:gap-16 lg:py-18">
+      <div>
+        <h1 class="max-w-xl text-pretty font-heading text-3xl font-bold leading-[1.08] tracking-tight sm:text-[clamp(2.25rem,4vw,3.5rem)]">
+          <span class="md:block">Help me find my</span> <span class="md:block">1973 VW Super Beetle</span>
+        </h1>
+        <p class="mt-3 flex flex-wrap items-baseline gap-x-2 text-sm text-slate-300">
+          Chassis number{' '}
+          <strong class="font-mono text-base font-semibold tracking-wide text-sky-200">133 2543 365</strong>
+        </p>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+          The last report, more than 15 years ago, placed it near{' '}
+          <strong class="text-white">Fort Drum, New York</strong>. Its location today is unknown.
+        </p>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+          <strong class="text-amber-200">$250 reward</strong> for a tip that verifies where the car is now.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Button variant="primary" href={tipUrl} text="Send a tip" />
+          <a
+            class="py-3 text-sm font-semibold text-sky-200 underline decoration-sky-200/45 underline-offset-4 hover:decoration-sky-200"
+            href="#identify"
+          >
+            How to recognize it
+          </a>
+        </div>
+      </div>
+
+      <figure class="min-w-0">
+        <Image
+          src={leadPhoto}
+          alt="Front view of the blue Super Beetle with widened fenders and narrow bumper bars"
+          width={1280}
+          height={960}
+          widths={[400, 768, 1200]}
+          sizes="(min-width: 1280px) 600px, (min-width: 768px) calc((100vw - 88px) / 2), calc(100vw - 32px)"
+          layout="cover"
+          loading="eager"
+          fetchpriority="high"
+          class="block aspect-[16/10] w-full rounded-xl border border-white/15 object-cover md:aspect-[4/3]"
+        />
+        <figcaption class="mt-2 text-xs text-slate-400">Photo from my 2001 sale listing</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section
+    id="identify"
+    aria-labelledby="identify-heading"
+    class="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6 md:py-16"
   >
-    <Fragment slot="title">
-      Help me find my first car! <span class="hidden xl:inline">a 1973 VW SuperBeetle last seen </span>
-      <span class="text-accent dark:text-white highlight">near Fort Drum New York</span>
-    </Fragment>
+    <div class="grid items-center gap-7 md:grid-cols-2 md:gap-12">
+      <div class="md:order-2">
+        <h2 id="identify-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">
+          How to recognize it
+        </h2>
+        <p class="mt-3 max-w-xl leading-relaxed text-muted">
+          I sold the car in 2001 to a family in Alton, Illinois. These details are from when I owned it. They may have
+          changed.
+        </p>
+        <dl class="mt-5 divide-y divide-slate-200 border-y border-slate-200 text-sm dark:divide-slate-700 dark:border-slate-700">
+          <div class="grid grid-cols-[7.5rem_1fr] gap-2 py-3 sm:grid-cols-[9rem_1fr]">
+            <dt class="font-semibold">Paint</dt>
+            <dd class="text-muted">Porsche Zenith Blue Metallic, a deep blue that can look purple</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-2 py-3 sm:grid-cols-[9rem_1fr]">
+            <dt class="font-semibold">Fenders</dt>
+            <dd class="text-muted">Fiberglass, widened 2 inches in front and 3 inches at the rear</dd>
+          </div>
+          <div class="grid grid-cols-[7.5rem_1fr] gap-2 py-3 sm:grid-cols-[9rem_1fr]">
+            <dt class="font-semibold">Lights and bumpers</dt>
+            <dd class="text-muted">Two round taillights per rear fender and narrow Nerf T-bars</dd>
+          </div>
+        </dl>
+        <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+          <a class="text-primary underline underline-offset-4 dark:text-sky-300" href={getPermalink('/findmyfirstcar')}>
+            Read the search story
+          </a>
+          <a class="text-primary underline underline-offset-4 dark:text-sky-300" href={getPermalink('/2001Listing')}>
+            See the 2001 listing
+          </a>
+        </p>
+      </div>
+      <figure class="min-w-0">
+        <Image
+          src="~/assets/images/PSIDE_upscaled.jpg"
+          alt="Passenger side of the blue Beetle showing wide fenders and silver wheels"
+          width={960}
+          height={720}
+          widths={[400, 768, 1200]}
+          sizes="(min-width: 1280px) 600px, (min-width: 768px) calc((100vw - 96px) / 2), calc(100vw - 32px)"
+          layout="cover"
+          class="block aspect-[4/3] w-full rounded-xl object-cover"
+        />
+        <figcaption class="mt-2 text-xs text-muted">Passenger side, from my photo archive</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <Fragment slot="subtitle">
-      <span class="hidden sm:inline">
-        <span class="font-semibold">ProjectVW</span> is the site where I search for and document that vehicle.</span
-      >
-    </Fragment>
-  </Hero>
-
-  <!-- Note Widget ******************* -->
-
-  <Note />
-
-  <!-- Features Widget *************** -->
-
-  <!-- BlogLatestPost Widget **************** -->
-
-  <BlogLatestPosts
-    id="blog"
-    title="Read our blog posts"
-    information={`Read more about my first car, and my search to find it again!`}
+  <section
+    aria-labelledby="help-heading"
+    class="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900"
   >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </BlogLatestPosts>
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-4 py-7 sm:px-6">
+      <div>
+        <h2 id="help-heading" class="text-xl font-bold tracking-tight sm:text-2xl">
+          Seen this Beetle or found a listing?
+        </h2>
+        <p class="mt-1 max-w-xl text-sm leading-relaxed text-muted">
+          A town, an approximate date, or an old listing could help me trace what happened to the car.
+        </p>
+      </div>
+      <Button variant="primary" href={tipUrl} text="Send a tip" />
+    </div>
+  </section>
 
-  <Features
-    id="features"
-    tagline="Features"
-    title="A little about the car"
-    subtitle="1973 Volkswagen SuperBeetle, last known to be a Porsche blue (purple)"
-    items={[
-      {
-        title: 'Year Make and Model',
-        description: 'A 1973 Volkswagen SuperBeetle',
-        icon: 'tabler:brand-tailwind',
-      },
-      {
-        title: 'Customizations',
-        description: 'Custom seats and rear stereo speaker box. <br /> 2"/3" wider fiberglass fenders front/rear',
-        icon: 'tabler:components',
-      },
-      {
-        title: 'Chassis/VIN Number',
-        description: 'Being a 1973 the car is pre-vin numbers, and was chassis number: 133 2543 365.',
-        icon: 'tabler:list-check',
-      },
-      {
-        title: 'Last known location',
-        description:
-          "I was told in ~2010 that the car went to Fort Drum New York. I haven't been able to find anything else since.",
-        icon: 'tabler:rocket',
-      },
-    ]}
-  />
-
-  <!-- FAQs Widget ******************* -->
-
-  <FAQs
-    title="Frequently Asked Questions"
-    subtitle="Let's get some of the common questions out of the way."
-    tagline="FAQs"
-    classes={{ container: 'max-w-6xl' }}
-    items={[
-      {
-        title: 'What is ProjectVW.com?',
-        description:
-          'ProjectVW.com is a personal blog, focusing on his experiences with Volkswagen vehicles, particularly his 1973 VW Super Beetle. The site features stories, restoration projects, and a quest to locate his original Super Beetle.',
-      },
-      {
-        title: 'What is the significance of the 1973 VW Super Beetle on the site?',
-        description:
-          'The 1973 VW Super Beetle holds personal value for Chris. He extensively modified it with wider fenders and unique features. The site documents his journey with this vehicle and his ongoing search to locate it again. ',
-      },
-      {
-        title: 'How can I help us find our original 1973 VW Super Beetle?',
-        description:
-          'We are offering a $250 reward for information leading to the current owner of his 1973 VW Super Beetle, chassis number 1332543365. If you have any information, please contact him through the site.',
-      },
-      {
-        title: 'Does ProjectVW.com provide restoration guides or technical support?',
-        description:
-          'While the site shares personal experiences and stories related to Volkswagen vehicles, it does not offer detailed restoration guides or technical support. If he ever finds the car, the site will change!',
-      },
-      {
-        title: 'Can I contribute my own Volkswagen stories or projects to the site?',
-        description:
-          "Currently, ProjectVW.com focuses on finding our first car! There isn't a platform for external contributions.",
-      },
-
-    ]}
-  />
-
-  <!-- Stats Widget ****************** -->
-
-  <Stats
-    stats={[
-      { title: 'Vehicle', amount: '1' },
-      { title: 'Years Ago', amount: '23' },
-      { title: 'Leads', amount: '0' },
-      { title: 'Finds', amount: '0' },
-    ]}
-  />
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Read the blog!',
-        href: '/blog',
-        target: '_blank',
-        icon: 'tabler:download',
-      },
-    ]}
-  >
-    <Fragment slot="title"> ProjectVW </Fragment>
-
-    <Fragment slot="subtitle"> Help me out! </Fragment>
-  </CallToAction>
+  <BlogLatestPosts id="blog" title="From the blog" />
 </Layout>

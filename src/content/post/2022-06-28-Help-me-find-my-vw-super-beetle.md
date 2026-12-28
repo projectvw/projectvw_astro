@@ -18,7 +18,7 @@ I sold the car in 2001 on Ebay, a family out of Alton, Illinois purchased it. I 
 
 That's the last I've been able to find anything about the car.
 
-Can you help me find it? 
+Can you help me find it? [See the current search details](/) or [send me a tip](/contact#form).
 
 Chassis Number: 1332543365
 
